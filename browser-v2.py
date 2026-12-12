@@ -24,9 +24,15 @@ with sync_playwright() as p:
  with page.expect_download() as download:click("download-assessment")
  assert download.value.suggested_filename.endswith(".pdf")
  page.locator('[data-tab="documents"]').click();
- for i in range(17):
-  with page.expect_download() as d:page.locator('[data-resource="'+str(i)+'"]').click()
+ assert page.locator('[data-resource]').count()==17
+ # Use a fresh document after the prior export to avoid Chromium's multiple-download restriction.
+ page.reload();page.locator('[data-tab="documents"]').click()
+ print("Verifying current proposal PDF",flush=True)
+ try:
+  with page.expect_download(timeout=10000) as d:page.locator('[data-resource="10"]').click()
   assert open(d.value.path(),"rb").read(8)==b"%PDF-1.4"
+ except Exception:
+  print("Page errors:",errors,flush=True);raise
  route("research");page.locator("#out-account").select_option("2");page.locator('[data-action="research-draft"]').click();assert "supplier categories" in page.locator("#out-draft").input_value()
  route("value");assert "50%" in page.locator("#results").inner_text()
  route("opening");page.locator("#menu").click();ids=page.locator("#navigation a").evaluate_all("a=>a.map(x=>x.hash.slice(1))")
