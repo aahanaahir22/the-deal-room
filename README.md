@@ -21,3 +21,17 @@ https://the-deal-room-sigma.vercel.app/
 
 ## Pastel editorial redesign
 The experience uses 14 individual hash-addressed chapter scenes, a page wipe transition, animated editorial illustrations, cursor and parallax effects, a persistent chapter navigator, fluid breakpoints and reduced-motion support. Verified all 14 live chapter routes; confirmed one visible chapter and no horizontal overflow at the tested desktop viewport. Financial inputs and the hero business-case chart share the same model.
+
+## 2.0 commercial decision lab
+Start at [Live Deal Simulator](https://the-deal-room-sigma.vercel.app/#simulator) or [Account dossiers](https://the-deal-room-sigma.vercel.app/#research). Five fictional scenarios share the same evidence-based transition engine while maintaining separate browser-local state. Unlike the original checklist, MEDDPICC evidence, budget, technical review, business case, exact revision approvals and procurement gates control actual progression. A loss, postponement or disqualification is legitimate. The ROI model handles adoption, realization, implementation delay, recurring costs and term/discount. Reports are editable HTML, printable to PDF.
+Three illustrative prospect dossiers use official public sources; they are not actual accounts or verified buying intent. No outreach is sent. The legacy chapters and static pitch resources remain available.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Sales methodology](docs/SALES-METHODOLOGY.md)
+- [Scenarios](docs/SCENARIOS.md)
+- [Account research](docs/ACCOUNT-RESEARCH.md)
+- [Financial model](docs/FINANCIAL-MODEL.md)
+- [Negotiation rules](docs/NEGOTIATION-RULES.md)
+- [Evaluation](docs/EVALUATION.md)
+- [Recruiter guide](docs/RECRUITER-GUIDE.md)
+- [Independent evaluation materials](docs/PEER-EVALUATION.md)
+- [Release notes](docs/RELEASE-NOTES.md)
