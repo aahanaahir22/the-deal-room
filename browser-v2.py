@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os
 BASE=os.getenv("BASE_URL","http://127.0.0.1:8765")
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH","/usr/bin/chromium"),args=["--no-sandbox"])
+ b=p.chromium.launch(**({"executable_path":os.environ["CHROMIUM_PATH"]} if "CHROMIUM_PATH" in os.environ else {}),args=["--no-sandbox"])
  page=b.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
  errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
  def route(hash): 
