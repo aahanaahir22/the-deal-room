@@ -43,3 +43,7 @@ Seven separate stakeholder confidence models; six connected negotiation rounds p
 - [Stakeholder model](docs/STAKEHOLDER-MODEL.md)
 - [PDF generation](docs/DOCUMENT-GENERATION.md)
 - [Lighthouse methodology](docs/LIGHTHOUSE-REPORT.md)
+
+Captured during the passing browser regression, not a design mockup:
+
+![Actual stakeholder relationship network](docs/screenshots/stakeholder-network.jpg)

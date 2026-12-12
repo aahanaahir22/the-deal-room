@@ -4,3 +4,5 @@ The included browser-v2.py checks a full deal journey, state persistence, export
 No independent participant results or Lighthouse score are claimed.
 
 2.1 local evaluation: 87/87 tests passed (37 prior, 50 new). New tests cover role-specific trust, 6-round gates, reciprocal commitments, new revisions, 36-month financial math and 17 PDF resources. First hosted browser check found an ambiguous test locator due to repeated status panels; refined the selector. Browser CI results are tracked on the release branch.
+
+Hosted regression [run 48967486798](https://github.com/aahanaahir22/the-deal-room/actions/runs/48967486798) succeeded: 87 logic checks, full six-round journey, keyboard stakeholder interaction, report and current-proposal PDF download, all 17 resource controls, 16 routes at desktop/tablet/mobile sizes, legacy downloads. The isolated browser download test avoids Chromium multiple-download restrictions; all 17 document types were generated and opened by a local PDF parser. Actual screenshots are attached to the run.
