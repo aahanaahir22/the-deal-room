@@ -9,7 +9,7 @@ with sync_playwright() as p:
  def route(hash): 
   page.goto(BASE+"/#"+hash);page.locator("#"+hash).wait_for(state="visible")
  def click(a):page.locator('#simulator-content [data-action="'+a+'"]').first.click()
- def status(t):assert t in page.locator(".sim-status").inner_text()
+ def status(t):assert t in page.locator(".sim-status").first.inner_text()
  route("simulator");status("Prospecting");click("advance");assert "outreach" in page.locator(".sim-error").inner_text();click("outreach");click("advance");status("Discovery")
  for k in ['metrics','pain','buyer','budget','criteria','process','paper','champion','competition','security']:page.locator('[data-action="ask"][data-key="'+k+'"]').click()
  click("advance");status("Qualification");click("advance");status("Solution evaluation")
@@ -17,7 +17,7 @@ with sync_playwright() as p:
  status("Proposal")
  page.locator('[data-tab="terms"]').first.click();click("terms");assert "V1" in page.locator(".sim-workspace").inner_text()
  page.locator('[data-tab="journey"]').first.click();click("advance");status("Negotiation");
- page.locator('[data-tab="people"]').click();page.locator('[data-person="it"][data-action="person"]').click();assert "Technical veto" in page.locator(".person-detail").inner_text();page.locator('[data-tab="journey"]').first.click();
+ page.locator('[data-tab="people"]').click();page.locator('[data-person="it"][data-action="person"]').click();assert "Technical veto" in page.locator(".person-detail").inner_text();page.screenshot(path="/tmp/deal-network.png",full_page=False);page.locator('[data-tab="journey"]').first.click();
  for _ in range(6):page.locator('[data-action="negotiate"][data-choice="evidence"]').click()
  click("approve");click("advance");status("Procurement review");click("procure");click("advance");click("advance");status("won");click("health");click("expand");assert "Expansion assessment authorized" in page.locator(".sim-workspace").inner_text()
  page.reload();status("won");page.locator('[data-tab="risk"]').click()

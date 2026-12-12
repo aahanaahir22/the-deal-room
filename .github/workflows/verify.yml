@@ -21,3 +21,13 @@ jobs:
       - run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/deal-server.log 2>&1 &
           python browser-v2.py
+  lighthouse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/deal-audit.log 2>&1 &
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ --output=json --output-path=/tmp/lighthouse.json --chrome-flags="--headless --no-sandbox" --quiet
+          node -e 'const j=require("/tmp/lighthouse.json");console.log("LIGHTHOUSE",j.lighthouseVersion,j.fetchTime,j.finalDisplayedUrl,JSON.stringify(Object.fromEntries(Object.entries(j.categories).map(([k,v])=>[k,Math.round(v.score*100)]))));'
