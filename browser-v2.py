@@ -1,5 +1,5 @@
 """Browser regression suite: python browser-v2.py (requires Playwright and Chromium)."""
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import os
 BASE=os.getenv("BASE_URL","http://127.0.0.1:8765")
 with sync_playwright() as p:
@@ -17,7 +17,7 @@ with sync_playwright() as p:
  status("Proposal")
  page.locator('[data-tab="terms"]').first.click();click("terms");assert "V1" in page.locator(".sim-workspace").inner_text()
  page.locator('[data-tab="journey"]').first.click();click("advance");status("Negotiation");
- page.locator('[data-tab="people"]').click();page.locator('[data-person="it"][data-action="person"]').click();assert "Technical veto" in page.locator(".person-detail").inner_text();page.screenshot(path="/tmp/deal-network.png",full_page=False);page.locator('[data-tab="journey"]').first.click();
+ page.locator('[data-tab="people"]').click();page.locator('[data-person="it"][data-action="person"]').press("Enter");expect(page.locator(".person-detail")).to_contain_text("Technical veto",timeout=5000);page.screenshot(path="/tmp/deal-network.png",full_page=False);page.locator('[data-tab="journey"]').first.click();
  for _ in range(6):page.locator('[data-action="negotiate"][data-choice="evidence"]').click()
  click("approve");click("advance");status("Procurement review");click("procure");click("advance");click("advance");status("won");click("health");click("expand");assert "Expansion assessment authorized" in page.locator(".sim-workspace").inner_text()
  page.reload();status("won");page.locator('[data-tab="risk"]').click()
