@@ -1,3 +1,3 @@
 # 2.0
 Added five fictional sales engagements with shared state, gates and exact-revision commercial approvals, an expanded financial model, three sourced account dossiers, two named competitive alternatives, outreach drafts, assessment and HTML report exports, a deterministic commercial regression suite, and a peer-evaluation kit.
-Preserved legacy chapters and downloadable documents. Original static deck and PDFs describe the original Northline walkthrough; new dynamic reports describe simulated state and can be printed to PDF. Browser QA and independent validation remain separate release evidence.
+Preserved legacy chapters and downloadable documents. Original static deck and PDFs describe the original Northline walkthrough; new dynamic reports describe simulated state and can be printed to PDF. Browser QA passed in CI across three viewport sizes; independent validation and Lighthouse measurements remain pending.
