@@ -1,0 +1,3 @@
+# Commercial documents
+The Documents workspace generates 17 named PDF resources directly in the browser. The PDF encoder constructs page trees, escaped text, pagination, font resources and xref offsets; no credentials, server or network required. Current proposal exports use the exact revision snapshot, its financial calculations and approval status. No issued revision is represented as approved if its approval was invalidated.
+The executive brief includes the new 15-slide editable PPTX and matching PDF. The static presentation is an illustrative Northline V1 discussion; dynamic proposal reports are authoritative for visitor decisions.

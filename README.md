@@ -37,3 +37,13 @@ Three illustrative prospect dossiers use official public sources; they are not a
 - [Recruiter guide](docs/RECRUITER-GUIDE.md)
 - [Independent evaluation materials](docs/PEER-EVALUATION.md)
 - [Release notes](docs/RELEASE-NOTES.md)
+
+## 2.1 commercial decision lab
+Seven separate stakeholder confidence models; six connected negotiation rounds per case; structured reciprocal commitment rules; exact revision snapshots covering payment, scope, pilot, renewal and support; 36-month cost and realized capacity view; adoption-delay sensitivity matrix; 17 on-demand commercial PDF resources. The original 37 tests remain and 50 further tests cover the new modules. Run `npm test` and `npm run build`. The downloadable pitch deck uses the adoption-adjusted Northline case (5.2% modeled year-one ROI), distinct from the original theoretical 50% example.
+- [Stakeholder model](docs/STAKEHOLDER-MODEL.md)
+- [PDF generation](docs/DOCUMENT-GENERATION.md)
+- [Lighthouse methodology](docs/LIGHTHOUSE-REPORT.md)
+
+Captured during the passing browser regression, not a design mockup:
+
+![Actual stakeholder relationship network](docs/screenshots/stakeholder-network.jpg)
