@@ -10,3 +10,11 @@ Annual modeled labor value = monthly RFQ volume × minutes saved ÷ 60 × loaded
 Static semantic HTML, vanilla ES modules and CSS transitions; scenario data in app.js; pure financial calculations in model.js; local storage for simulated checklists. Resources are static, no data leaves the browser.
 ## Evidence and limits
 FreeZone scope based on https://github.com/aahanaahir22/freezoneb2b and its documented marketplace MVP. Enterprise security, integrations, actual supplier onboarding and payment readiness are open dependencies. No real deal, customer, revenue, or certification is claimed. No real orders are placed. Competitor comparison is deliberately category-level.
+
+## Live production
+https://the-deal-room-sigma.vercel.app/
+
+## Verification
+- 6/6 financial-model unit tests passed; JavaScript syntax checks passed.
+- Public deployment opened successfully. Live browser checks confirmed three ROI scenarios, stakeholder selection, rejected late-delivery offer, compliant offer handoff, objection feedback, discount escalation, milestone persistence and presentation navigation.
+- Local Playwright runner could not launch the missing Chromium binary. The browser test is included for future automated runs; mobile and Lighthouse scores are not claimed.
