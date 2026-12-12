@@ -47,3 +47,5 @@ Seven separate stakeholder confidence models; six connected negotiation rounds p
 Captured during the passing browser regression, not a design mockup:
 
 ![Actual stakeholder relationship network](docs/screenshots/stakeholder-network.jpg)
+
+**Verified release:** [87/87 automated logic tests plus browser QA](https://github.com/aahanaahir22/the-deal-room/actions/runs/48967872094). Public mobile-profile Lighthouse (12.8.2, 12 December 2026): [100 performance, 100 accessibility, 100 best practices, 100 SEO](https://github.com/aahanaahir22/the-deal-room/actions/runs/48967992665). Scope: public landing-page measurement, not every interactive chapter. Independent reviewer study remains pending; see [protocol](docs/PEER-EVALUATION.md) and [recording worksheet](docs/peer-evaluation-record.csv).
