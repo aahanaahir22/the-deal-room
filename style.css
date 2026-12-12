@@ -21,3 +21,8 @@ main{width:min(var(--max),calc(100% - 96px));margin:22px auto 0;position:relativ
 @media(max-width:720px){#stakeholders .scene-content{grid-template-columns:1fr;gap:7px}#value .scene-content{padding:12px}#proposal .three>div{border-right:0;border-bottom:1px solid #25263138}#proposal .three>div:last-child{border-bottom:0}#customer .quote{font-size:27px}#close .big{font-size:64px}}
 .hero h1{letter-spacing:-.075em}.scene h2{letter-spacing:-.07em}.value-art>div{transition:height .65s var(--ease)}.value-art>b{font-size:clamp(20px,3vw,35px);white-space:nowrap}.value-art span{font-size:9px;white-space:nowrap}.chapter-art{translate:0 var(--parallax,0px);transition:translate .2s ease-out}.scene-content .panel,.scene-content .path>div,.timeline>div,.resource-list a{transform-origin:center;animation:content-rise .6s var(--ease) both}.scene-content .path>div:nth-child(2),.resource-list a:nth-child(2),.timeline>div:nth-child(2){animation-delay:.10s}.scene-content .path>div:nth-child(3),.resource-list a:nth-child(3),.timeline>div:nth-child(3){animation-delay:.18s}.scene-content .path>div:nth-child(4){animation-delay:.26s}@keyframes content-rise{from{opacity:.05;translate:0 9px}to{opacity:1;translate:0 0}}
 @media(max-width:720px){.hero h1{letter-spacing:-.075em}.chapter-art{translate:none}.value-art>b{font-size:28px}}
+/* Keep the original scene compositions, minus the repeated caption chrome. */
+.scene-footer{justify-content:flex-end}
+.hero{padding-top:55px;padding-bottom:55px}
+.scene{padding-top:55px}
+@media(max-width:720px){.hero{padding-top:34px;padding-bottom:34px}.scene{padding-top:35px}}
