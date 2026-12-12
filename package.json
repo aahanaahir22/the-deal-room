@@ -1,10 +1,10 @@
 {
   "name": "the-deal-room",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test.mjs simulator-test.mjs",
-    "build": "node --check app.js && node --check model.js && node --check simulator.js && node --check simulator-model.js && node --check research.js"
+    "test": "node --test test.mjs simulator-test.mjs commercial-test.mjs",
+    "build": "node --check app.js && node --check model.js && node --check simulator.js && node --check simulator-model.js && node --check research.js && node --check commercial.js && node --check commercial-ui.js && node --check pdf-export.js"
   }
 }
