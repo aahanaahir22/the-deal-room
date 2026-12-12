@@ -18,3 +18,6 @@ https://the-deal-room-sigma.vercel.app/
 - 6/6 financial-model unit tests passed; JavaScript syntax checks passed.
 - Public deployment opened successfully. Live browser checks confirmed three ROI scenarios, stakeholder selection, rejected late-delivery offer, compliant offer handoff, objection feedback, discount escalation, milestone persistence and presentation navigation.
 - Local Playwright runner could not launch the missing Chromium binary. The browser test is included for future automated runs; mobile and Lighthouse scores are not claimed.
+
+## Pastel editorial redesign
+The experience uses 14 individual hash-addressed chapter scenes, a page wipe transition, animated editorial illustrations, cursor and parallax effects, a persistent chapter navigator, fluid breakpoints and reduced-motion support. Verified all 14 live chapter routes; confirmed one visible chapter and no horizontal overflow at the tested desktop viewport. Financial inputs and the hero business-case chart share the same model.
