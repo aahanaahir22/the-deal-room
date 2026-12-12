@@ -1,0 +1,3 @@
+# Negotiation rules
+Standard authority up to 10%; manager approval for greater than 10% through 15% requires a recorded reciprocal concession; higher discounts are declined by a simulated escalation. These are invented rules, not actual FreeZone policy.
+Each offer writes a new immutable numbered snapshot and clears previous approval and procurement review. Approvers must reference the latest revision. Year-one investment cannot exceed the discovered budget and business case must be nonnegative. Procurement and executive decisions are separate. No proposal is binding. Deal outcomes can also be lost, postponed or disqualified.

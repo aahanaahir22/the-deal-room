@@ -1,0 +1,3 @@
+# Sales methodology
+Use SPIN questions to uncover scenario facts rather than manually marking qualification complete. MEDDPICC readiness is the proportion of eight categories with evidence, not a probability of winning. Budget and security are mandatory extra gates. Discovery responses are fictional and deterministic, not real customer interviews.
+A scoped product demonstration should retain the existing system of record. Unsupported guarantees reduce trust; retract and document limitations. Qualification and technical review can fail. Negotiate through reciprocal commitments; a lower price alone is not a strong decision. Always assess fit and risk before advancing.

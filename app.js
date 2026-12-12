@@ -1,3 +1,4 @@
+import {mountSimulator} from './simulator.js';
 import {calculate} from './model.js';
 const root=document.querySelector('#chapters'), nav=document.querySelector('#navigation');
 const chapter=(id,k,title,lead,body)=>({id,k,title,lead,body});
@@ -39,8 +40,12 @@ close:['PLAN 12','DECISION GATES','steps','<div class="steps-art"><span>01</span
 success:['PLAN 13','90 DAY REVIEW','cycle','<div class="cycle-art"><span>30</span><span>60</span><span>90</span><b>REVIEW</b></div>'],
 brief:['FILE 14','EXECUTIVE SUMMARY','archive','<div class="archive-art"><i></i><i></i><div><span>THE DEAL ROOM</span><b>EXECUTIVE<br>BRIEF.</b><small>01 / 14</small></div></div>']
 };
+chapters.unshift(chapter('simulator','02 / Live simulator','Earn the decision.','Five fictional buyer engagements. Qualify, negotiate, and reach a defensible commercial decision.','<div id="simulator-content"></div>'),chapter('research','03 / Account dossiers','Research before reaching out.','Public evidence, fit assessment, discovery hypotheses and responsible competition.','<div id="account-research"></div>'));
+motifs.simulator=['','','archive','<div class="archive-art"><i></i><i></i><div><b>LIVE<br>CASE FILE</b></div></div>'];
+motifs.research=['','','notebook','<div class="notepad"><b>RESEARCH</b><span>FACTS</span><span>HYPOTHESES</span><em>VERIFY FIRST.</em></div>'];
 root.innerHTML=chapters.map((c,i)=>{const m=motifs[c.id];return '<section class="chapter scene" id="'+c.id+'" data-scene="'+(i+2)+'"><div class="scene-heading"><div class="scene-copy"><h2 class="reveal"><span>'+c.title+'</span></h2><p class="lead">'+c.lead+'</p></div><div class="chapter-art '+m[2]+'" aria-hidden="true">'+m[3]+'</div></div><div class="scene-content">'+c.body+'</div><div class="scene-footer"><a href="#'+(chapters[i+1]?.id||'opening')+'">'+(chapters[i+1]?'Next chapter':'Back to cover')+' <span>↗</span></a></div></section>'}).join('');
-nav.innerHTML='<a href="#opening">01 / Opening</a>'+chapters.map(c=>'<a href="#'+c.id+'">'+c.k+' — '+c.title+'</a>').join('');
+nav.innerHTML='<a href="#opening">01 / Opening</a>'+chapters.map((c,i)=>'<a href="#'+c.id+'">'+String(i+2).padStart(2,'0')+' / '+c.k.split(' / ').at(-1)+' — '+c.title+'</a>').join('');
+mountSimulator();
 const menu=document.querySelector('#menu');menu.onclick=()=>{nav.hidden=!nav.hidden;menu.setAttribute('aria-expanded',String(!nav.hidden))};nav.onclick=e=>{if(e.target.closest('a')){nav.hidden=true;menu.setAttribute('aria-expanded','false')}};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelector('#exec').onclick=()=>document.querySelector('#overview').showModal();
 
