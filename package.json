@@ -1,10 +1,13 @@
 {
   "name": "the-deal-room",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test.mjs simulator-test.mjs commercial-test.mjs",
-    "build": "node --check app.js && node --check model.js && node --check simulator.js && node --check simulator-model.js && node --check research.js && node --check commercial.js && node --check commercial-ui.js && node --check pdf-export.js"
+    "test": "node --test test.mjs simulator-test.mjs commercial-test.mjs enterprise-test.mjs",
+    "build": "node --check app.js && node --check model.js && node --check simulator.js && node --check simulator-model.js && node --check research.js && node --check commercial.js && node --check commercial-ui.js && node --check pdf-export.js && node --check enterprise/finance.js && node --check enterprise/decision.js && node --check enterprise/home.js && node --check enterprise/workspace-model.js && node --check enterprise/workspace-ui.js && node --check api/workspace.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.0.2"
   }
 }
