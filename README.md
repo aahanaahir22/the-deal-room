@@ -1,54 +1,40 @@
-# The Deal Room
-A public, self-contained simulated enterprise sales engagement by Aahana Ahir. Northline Distribution Group is fictional; all commercial terms and financial projections are illustrative.
+# The Deal Room — Evidence before commitment
 
-## Live demo and latest verification
+An evidence-first enterprise sales, technical pre-sales and commercial decision lab by Aahana Ahir. A defensible decision may be to proceed, renegotiate, postpone or disqualify.
 
-[Open the public demo](https://the-deal-room-sigma.vercel.app/)
+[Live recruiter experience](https://the-deal-room-sigma.vercel.app/) · [Full academy](https://the-deal-room-sigma.vercel.app/studio#simulator) · [Private workspace](https://the-deal-room-sigma.vercel.app/workspace) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md)
 
-- **Release 2.1:** 87 of 87 automated logic tests passed, along with browser regression checks. [CI run](https://github.com/aahanaahir22/the-deal-room/actions/runs/48967872094)
-- **Public landing page:** A mobile-profile Lighthouse 12.8.2 audit on 12 December 2026 measured **100 performance, 100 accessibility, 100 best practices, and 100 SEO**. The audit covered the landing page only. [Production audit](https://github.com/aahanaahir22/the-deal-room/actions/runs/48967992665) · [Methodology](docs/LIGHTHOUSE-REPORT.md)
-- Independent reviewer evaluation is pending. [Protocol](docs/PEER-EVALUATION.md) · [Recording worksheet](docs/peer-evaluation-record.csv)
+## Three experiences
 
-## Run
-Node 24 or newer: `npm test` and `npm run build`. Serve with `python -m http.server 8765` from this folder and open localhost:8765. No secrets, paid API, authentication or database.
-## Experience
-Fourteen chapters: account research, prioritized opportunity, buying committee, MEDDPICC/SPIN discovery, scoped product narrative, RFQ demo, ROI, category-level competition, proposal, negotiation, mutual action plan, customer success and executive brief. The resource library contains fifteen-slide pitch (editable PPTX and PDF) and twelve concise commercial documents.
-## Calculation
-Annual modeled labor value = monthly RFQ volume × minutes saved ÷ 60 × loaded labor rate × 12. Cost = first-year subscription + implementation. ROI = (value − cost) / cost; payback = upfront cost/monthly modeled value. Base: 300 RFQs, 15 minutes, $40 hourly, $18,000 annual and $6,000 implementation => $36,000 labor value, $24,000 cost, $12,000 net, 50% ROI, 8 months payback, 200 RFQs break-even. Released capacity is not necessarily cash savings.
-## Architecture
-Static semantic HTML, vanilla ES modules and CSS transitions; scenario data in app.js; pure financial calculations in model.js; local storage for simulated checklists. Resources are static, no data leaves the browser.
-## Evidence and limits
-FreeZone scope based on https://github.com/aahanaahir22/freezoneb2b and its documented marketplace MVP. Enterprise security, integrations, actual supplier onboarding and payment readiness are open dependencies. No real deal, customer, revenue, or certification is claimed. No real orders are placed. Competitor comparison is deliberately category-level.
+- **Public challenge:** six guided decisions across five fictional accounts, with contextual outcomes and a downloadable hash-linked decision record. No login.
+- **Sales academy:** the original 16 chapter interactive case study, MEDDPICC/SPIN discovery, seven buying-committee roles, six negotiation rounds, original model and 17 generated PDF resources.
+- **Private workspace:** invite-only deal access, local handle/password sign-in, persistent opportunity records when a dedicated Postgres database is configured, evidence, exact-revision reviews by separate roles, buyer-visible publication, milestones, comments and pilot evaluation. Limited pilot: not a general-purpose CRM, legal contracting system or certified enterprise service.
 
-## Initial release verification
-- 6/6 financial-model unit tests passed; JavaScript syntax checks passed.
-- Public deployment opened successfully. Live browser checks confirmed three ROI scenarios, stakeholder selection, rejected late-delivery offer, compliant offer handoff, objection feedback, discount escalation, milestone persistence and presentation navigation.
+## Finance
 
-## Pastel editorial redesign
-The experience uses 14 individual hash-addressed chapter scenes, a page wipe transition, animated editorial illustrations, cursor and parallax effects, a persistent chapter navigator, fluid breakpoints and reduced-motion support. Verified all 14 live chapter routes; confirmed one visible chapter and no horizontal overflow at the tested desktop viewport. Financial inputs and the hero business-case chart share the same model.
+The new model uses month-indexed cash schedule assumptions, adoption ramp and separate cash realization, buyer TCO, seller contribution, discounted capacity NPV, sustainable payback, 12–60-month forecast, two-input sensitivity and seeded uncertainty. [Editable Excel workbook](reports/Deal_Room_Financial_Model.xlsx) · [Formula reconciliation](reports/Deal_Room_Financial_Model.json).
 
-## 2.0 commercial decision lab
-Start at [Live Deal Simulator](https://the-deal-room-sigma.vercel.app/#simulator) or [Account dossiers](https://the-deal-room-sigma.vercel.app/#research). Five fictional scenarios share the same evidence-based transition engine while maintaining separate browser-local state. Unlike the original checklist, MEDDPICC evidence, budget, technical review, business case, exact revision approvals and procurement gates control actual progression. A loss, postponement or disqualification is legitimate. The ROI model handles adoption, realization, implementation delay, recurring costs and term/discount. Reports are editable HTML, printable to PDF.
+All five scenarios and model inputs are fictional/hypothetical. Capitalized labor capacity is not observed cash savings; simulation-derived positive-NPV proportions are not calibrated win probabilities. The original 50% illustrative example remains available in the academy, distinct from the new adoption-ramp case.
 
-**2.0 verification.** All 37 deterministic tests and the syntax build passed. Browser regression covered the full deal workflow and 16 routes at three viewport sizes. [2.0 CI run](https://github.com/aahanaahir22/the-deal-room/actions/runs/48965366331)
+## Run locally
 
-Three illustrative prospect dossiers use official public sources; they are not actual accounts or verified buying intent. No outreach is sent. The legacy chapters and static pitch resources remain available.
-- [Architecture](docs/ARCHITECTURE.md)
-- [Sales methodology](docs/SALES-METHODOLOGY.md)
-- [Scenarios](docs/SCENARIOS.md)
-- [Account research](docs/ACCOUNT-RESEARCH.md)
-- [Financial model](docs/FINANCIAL-MODEL.md)
-- [Negotiation rules](docs/NEGOTIATION-RULES.md)
-- [Evaluation](docs/EVALUATION.md)
-- [Recruiter guide](docs/RECRUITER-GUIDE.md)
-- [Independent evaluation materials](docs/PEER-EVALUATION.md)
-- [Release notes](docs/RELEASE-NOTES.md)
+Node 24 + Python 3:
 
-## 2.1 commercial decision lab
-Seven separate stakeholder confidence models; six connected negotiation rounds per case; structured reciprocal commitment rules; exact revision snapshots covering payment, scope, pilot, renewal and support; 36-month cost and realized capacity view; adoption-delay sensitivity matrix; 17 on-demand commercial PDF resources. The original 37 tests remain and 50 further tests cover the new modules. Run `npm test` and `npm run build`. The downloadable pitch deck uses the adoption-adjusted Northline case (5.2% modeled year-one ROI), distinct from the original theoretical 50% example.
-- [Stakeholder model](docs/STAKEHOLDER-MODEL.md)
-- [PDF generation](docs/DOCUMENT-GENERATION.md)
+```bash
+npm ci --ignore-scripts
+npm test
+npm run build
+python -m http.server 8765
+```
 
-Captured during the passing browser regression, not a design mockup:
+Open the root page or studio.html. The static server does not run the workspace API; you need a serverless deployment and a dedicated Postgres database to use it. See [API and deployment](docs/ENTERPRISE-RELEASE.md). For browser tests install Playwright and Chromium, then run `BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py` plus `python browser-v2.py`.
 
-![Actual stakeholder relationship network](docs/screenshots/stakeholder-network.jpg)
+## Verification
+
+- 122 local deterministic tests (87 retained, 35 new).
+- Workbook: 2,036 numeric comparisons against the new financial engine, four configurations, tolerance 1e-6.
+- Browser and deployment results are recorded in [GitHub Actions](https://github.com/aahanaahir22/the-deal-room/actions). Passing local rules tests do not prove hosted authentication or database behavior.
+- Independent peer evaluations are pending. No real deal, customer, revenue, or certification claimed.
+
+[Release 2.1 archive](docs/RELEASE-2.1-ARCHIVE.md) · [Technical architecture](docs/ARCHITECTURE.md) · [Prior independent reviewer protocol](docs/PEER-EVALUATION.md) · [Sourced account research](docs/ACCOUNT-RESEARCH.md)
+

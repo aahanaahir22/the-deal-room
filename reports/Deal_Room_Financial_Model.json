@@ -1,0 +1,6 @@
+{
+  "comparisons": 2036,
+  "configurations": 4,
+  "tolerance": 0.000001,
+  "method": "Formula workbook vs JavaScript finance engine including monthly cash flows"
+}
