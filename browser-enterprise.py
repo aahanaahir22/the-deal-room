@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright,expect
 import os,json
 BASE=os.getenv('BASE_URL','http://127.0.0.1:8840')
 with sync_playwright() as p:
- b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'])
+ b=getattr(p,os.getenv('BROWSER_ENGINE','chromium')).launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(BASE);expect(page.locator('h1')).to_contain_text('Not every deal')

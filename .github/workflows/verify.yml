@@ -17,11 +17,13 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install --with-deps chromium firefox webkit
       - run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/deal-server.log 2>&1 &
           python browser-v2.py
           BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py
+          BROWSER_ENGINE=firefox BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py
+          BROWSER_ENGINE=webkit BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: browser-screenshots

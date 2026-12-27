@@ -4,7 +4,8 @@ import {appendEvent,verifyLedger,assess,digest,revisionPayload,REQUIRED} from '.
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n),pct=n=>n===null?'—':n.toFixed(1)+'%',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Preserve deep links from previous releases without taking away the new homepage.
 const legacy=['opening','customer','opportunity','stakeholders','discovery','solution','demo','value','competition','proposal','negotiation','close','success','brief','simulator','research'];
-if(legacy.includes(location.hash.slice(1)))location.replace('studio.html'+location.hash);
+function legacyRoute(){if(legacy.includes(location.hash.slice(1)))location.replace('studio.html'+location.hash)}
+legacyRoute();addEventListener('hashchange',legacyRoute);
 function download(name,body,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 const labels=['Discovery','Qualification','Technical fit','Business case','Negotiation','Decision'];let step=0,events=[],choices=[],sim=create('northline',true),scenario=scenarios[0],busy=false,verdict=null;
 function reset(){step=0;events=[];choices=[];scenario=scenarios.find(c=>c.id===$('case').value)||scenarios[0];sim=create(scenario.id,true);verdict=null;renderChallenge()}
