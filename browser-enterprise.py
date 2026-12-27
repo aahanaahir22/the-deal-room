@@ -1,12 +1,13 @@
 from playwright.sync_api import sync_playwright,expect
-import os,json
+import os,json,zipfile
 BASE=os.getenv('BASE_URL','http://127.0.0.1:8840')
 with sync_playwright() as p:
- b=getattr(p,os.getenv('BROWSER_ENGINE','chromium')).launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'])
+ engine=os.getenv('BROWSER_ENGINE','chromium')
+ b=getattr(p,engine).launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if engine=='chromium' and 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'] if engine=='chromium' else [])
  page=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(BASE);expect(page.locator('h1')).to_contain_text('Not every deal')
- page.screenshot(path='/tmp/deal3-desktop.png',full_page=False)
+ page.screenshot(path='/tmp/deal3-'+engine+'-desktop.png',full_page=False)
  for case in ['northline','cedar','atlas','meridian','harbor']:
   page.locator('#case').select_option(case)
   for i in range(6):
@@ -23,10 +24,13 @@ with sync_playwright() as p:
  page.locator('#run-risk').click();expect(page.locator('#uncertainty')).to_contain_text('positive modeled NPV')
  with page.expect_download() as dl:page.locator('#download-cash').click()
  assert len(open(dl.value.path()).readlines())==37
+ page.reload()
+ with page.expect_download() as dl:page.get_by_role('link',name='Editable Excel model').click()
+ with zipfile.ZipFile(dl.value.path()) as z:assert 'xl/workbook.xml' in z.namelist()
  for width in [320,390,768,1024,1440]:
   page.set_viewport_size({'width':width,'height':900});page.goto(BASE);page.wait_for_timeout(150)
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-  if width==390:page.screenshot(path='/tmp/deal3-mobile.png',full_page=True)
+  if width==390:page.screenshot(path='/tmp/deal3-'+engine+'-mobile.png',full_page=True)
  page.goto(BASE+'/#simulator');expect(page.locator('#simulator')).to_be_visible()
  page.goto(BASE+'/workspace.html');expect(page.locator('h1')).to_contain_text('workspace')
  assert not errors,errors
