@@ -25,3 +25,33 @@ test('pilot evaluates exact revision thresholds',()=>{const r=revisionPayload({s
 test('ledger detects tampering and missing links',async()=>{let e=await appendEvent(null,{action:'a'}),f=await appendEvent(e,{action:'b'});assert.equal(await verifyLedger([e,f]),true);assert.equal(await verifyLedger([{...e,action:'x'},f]),false);assert.equal(await verifyLedger([f]),false)});
 test('invalid date cannot create milestone',async()=>assert.rejects(()=>mutate(newDeal(100),owner,'milestone',{title:'test',owner:'user',due:'2026-02-30',criteria:'verified'})));
 test('evidence edit revokes approvals',async()=>{let d=await staged();d=await mutate(d,reviewer('finance'),'approve',{revision:1,hash:d.revisions[0].hash,note:'ok'});d=await mutate(d,owner,'evidence',{key:'metrics',status:'contradicted',claim:'new study',source:'fixture'});assert.equal(d.approvals.length,0);assert.equal(assess(d).ready,false)});
+
+async function authorizedPilot(){
+ let d=await staged();
+ for(const role of ['finance','technical','procurement'])d=await mutate(d,reviewer(role),'approve',{revision:1,hash:d.revisions[0].hash,note:'fixture passed'});
+ d=await mutate(d,owner,'publish',{});d=await mutate(d,owner,'authorize',{});
+ d=await mutate(d,owner,'pilot',{adoption:90,improvement:30,errors:1,satisfaction:90,evidence:'Synthetic QA evaluation'});
+ assert.equal(d.pilot.passed,true);assert.equal(d.pilot.revisionHash,d.published.hash);
+ return d;
+}
+for(const [label,actor,action,payload] of [
+ ['evidence change',owner,'evidence',{key:'metrics',status:'contradicted',claim:'New fixture contradiction',source:'Fixture'}],
+ ['mandatory requirement change',owner,'evidence',{key:'security',status:'verified',claim:'New required capability',source:'Fixture'}],
+ ['technical change',reviewer('technical'),'technical',{status:'blocked',note:'New mandatory veto'}],
+ ['proposal revision',owner,'revision',{scope:'New scope',terms:{...BASE,adoption:100,realization:100,delay:0,ramp:0}}],
+ ['disqualification',owner,'disqualify',{reason:'Synthetic QA stop'}]
+])test(label+' invalidates authorization, current pilot result and buyer publication',async()=>{
+ let d=await authorizedPilot();const old=d.pilot.revisionHash;
+ d=await mutate(d,actor,action,payload);
+ assert.equal(d.outcome,action==='disqualify'?'disqualified':'open');
+ assert.equal(d.published,null);assert.equal(d.pilot,null);assert.equal(d.approvals.length,0);
+ if(payload.key==='security')assert.equal(d.technical,'unknown');
+ assert.equal(customerView({id:'id',title:'Fixture',version:2,state:d}).state.outcome,'Under review');
+ await assert.rejects(()=>mutate(d,owner,'pilot',{adoption:90,improvement:30,errors:1,satisfaction:90,evidence:'Stale fixture'}));
+ assert.equal(await verifyLedger(d.ledger),true);assert.ok(d.ledger.some(e=>e.action==='pilot'&&e.detail.includes(old.slice(0,12))));
+});
+test('buyer projection fails closed for legacy inconsistent authorization',async()=>{
+ let d=await authorizedPilot();d.published=null;d.approvals=[];
+ assert.equal(customerView({id:'id',title:'Fixture',version:2,state:d}).state.outcome,'Under review');
+ d.published=d.revisions[0];assert.equal(customerView({id:'id',title:'Fixture',version:2,state:d}).state.published,null);
+});
