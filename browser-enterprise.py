@@ -6,7 +6,7 @@ with sync_playwright() as p:
  b=getattr(p,engine).launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if engine=='chromium' and 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'] if engine=='chromium' else [])
  page=b.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(BASE);expect(page.locator('h1')).to_contain_text('Not every deal')
+ page.goto(BASE);expect(page.locator('h1')).to_contain_text('The Deal');expect(page.locator('h1')).to_contain_text('Room.');expect(page.locator('.hero-art .hero-paper')).to_be_visible()
  page.screenshot(path='/tmp/deal3-'+engine+'-desktop.png',full_page=False)
  for case in ['northline','cedar','atlas','meridian','harbor']:
   page.locator('#case').select_option(case)
