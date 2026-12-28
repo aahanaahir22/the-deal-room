@@ -2,11 +2,12 @@
 
 An evidence-first enterprise sales, technical pre-sales and commercial decision lab by Aahana Ahir. A defensible decision may be to proceed, renegotiate, postpone or disqualify.
 
-[Live recruiter experience](https://the-deal-room-sigma.vercel.app/) · [Full academy](https://the-deal-room-sigma.vercel.app/studio#simulator) · [Private workspace](https://the-deal-room-sigma.vercel.app/workspace) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md)
+[Live recruiter experience](https://the-deal-room-sigma.vercel.app/) · [Commercial intelligence lab](https://the-deal-room-sigma.vercel.app/lab) · [Full academy](https://the-deal-room-sigma.vercel.app/studio#simulator) · [Private workspace](https://the-deal-room-sigma.vercel.app/workspace) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md)
 
-## Three experiences
+## Experiences
 
 - **Public challenge:** six guided decisions across five fictional accounts, with contextual outcomes and a downloadable hash-linked decision record. No login.
+- **Commercial intelligence lab:** five fictional Deal Autopsy cases with evidence and baseline comparison, eight scripted stakeholder personas, six interview tracks, proposal economics comparison, local CSV pipeline analytics and source-linked account research. Reports remain local. No live AI or CRM account is configured.
 - **Sales academy:** the original 16 chapter interactive case study, MEDDPICC/SPIN discovery, seven buying-committee roles, six negotiation rounds, original model and 17 generated PDF resources.
 - **Private workspace:** invite-only deal access, local handle/password sign-in, persistent opportunity records when a dedicated Postgres database is configured, evidence, exact-revision reviews by separate roles, buyer-visible publication, milestones, comments and pilot evaluation. Limited pilot: not a general-purpose CRM, legal contracting system or certified enterprise service.
 
@@ -27,11 +28,13 @@ npm run build
 python -m http.server 8765
 ```
 
-Open the root page or studio.html. The static server does not run the workspace API; you need a serverless deployment and a dedicated Postgres database to use it. See [API and deployment](docs/ENTERPRISE-RELEASE.md). For browser tests install Playwright and Chromium, then run `BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py` plus `python browser-v2.py`.
+Open the root page or studio.html. The static server does not run the workspace API; you need a serverless deployment and a dedicated Postgres database to use it. See [API and deployment](docs/ENTERPRISE-RELEASE.md). For browser tests install Playwright and Chromium, then run `BASE_URL=http://127.0.0.1:8765 python browser-enterprise.py` plus `python browser-v2.py` and `BASE_URL=http://127.0.0.1:8765 python browser-lab.py`.
+
+[Commercial intelligence release matrix and boundaries](docs/INTELLIGENCE-RELEASE.md)
 
 ## Verification
 
-- 122 local deterministic tests (87 retained, 35 new).
+- 162 local deterministic tests (128 retained, 34 new in intelligence release 4.0).
 - Workbook: 2,036 numeric comparisons against the new financial engine, four configurations, tolerance 1e-6.
 - Browser and deployment results are recorded in [GitHub Actions](https://github.com/aahanaahir22/the-deal-room/actions). Passing local rules tests do not prove hosted authentication or database behavior.
 - Independent peer evaluations are pending. No real deal, customer, revenue, or certification claimed.
