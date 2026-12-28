@@ -4,6 +4,12 @@ An evidence-first enterprise sales, technical pre-sales and commercial decision 
 
 [Live recruiter experience](https://the-deal-room-sigma.vercel.app/) · [Commercial intelligence lab](https://the-deal-room-sigma.vercel.app/lab) · [Full academy](https://the-deal-room-sigma.vercel.app/studio#simulator) · [Private workspace](https://the-deal-room-sigma.vercel.app/workspace) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md)
 
+## Shared commercial opportunity review
+
+[Open the opportunity review](https://the-deal-room-sigma.vercel.app/revenue/) · [Shared training contract](https://github.com/aahanaahir22/zero-to-pipeline/tree/main/revops)
+
+The public workflow uses the same versioned fictional opportunity snapshot as Zero to Pipeline. Eight weighted qualification factors, technical/delivery vetoes, stale and overdue risk checks and conservative/base/optimistic weighted forecasts lead to a downloadable practice handoff. No approval, CRM record update or real deal is claimed. The existing role-based private proposal workflow remains separate. Salesforce verification is shared with Zero to Pipeline and requires an authorized test org.
+
 ## Experiences
 
 - **Public challenge:** six guided decisions across five fictional accounts, with contextual outcomes and a downloadable hash-linked decision record. No login.
