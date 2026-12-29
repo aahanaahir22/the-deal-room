@@ -1,8 +1,19 @@
 # The Deal Room — Evidence before commitment
 
-An evidence-first enterprise sales, technical pre-sales and commercial decision lab by Aahana Ahir. A defensible decision may be to proceed, renegotiate, postpone or disqualify.
+**Enterprise sales, technical pre-sales and commercial decision modeling.** An evidence-first practice lab by Aahana Ahir: qualify an opportunity, challenge its economics, negotiate terms and decide whether to proceed, renegotiate, postpone or disqualify.
 
 [Live recruiter experience](https://the-deal-room-sigma.vercel.app/) · [Commercial intelligence lab](https://the-deal-room-sigma.vercel.app/lab) · [Full academy](https://the-deal-room-sigma.vercel.app/studio#simulator) · [Private workspace](https://the-deal-room-sigma.vercel.app/workspace) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md)
+
+## Review in two minutes
+
+| Capability | Reviewable evidence |
+|---|---|
+| Sales qualification and discovery | [Public decision challenge](https://the-deal-room-sigma.vercel.app/) and [commercial intelligence lab](https://the-deal-room-sigma.vercel.app/lab) |
+| Commercial finance | [Editable Excel workbook](reports/Deal_Room_Financial_Model.xlsx) · [2,036 numerical comparisons against the financial engine](reports/Deal_Room_Financial_Model.json) |
+| Technical pre-sales and approval controls | [Architecture](docs/ARCHITECTURE.md) · [Release verification and boundaries](docs/ENTERPRISE-RELEASE.md) |
+| Reproducibility | 162 local deterministic tests; [CI and deployment runs](https://github.com/aahanaahir22/the-deal-room/actions). |
+
+Practice accounts, scenarios and model results are fictional or hypothetical. Independent peer evaluations remain pending.
 
 ## Shared commercial opportunity review
 
